@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00272C">
+<title>Initial consultation with Kieran Harrison</title>
+<meta name="claude:search" content="A phone-first landing page for successful Americans living in the UK whose savings and investments sit across two countries. Visitors read a headline framed by an archway of London and New York photographs, tap a button to answer a few short tick-to-answer questions one screen at a time, and read on through what the adviser does, examples of where the two tax systems meet, and commonly asked questions. A quiet, private-office style page in deep teal with serif headings and plenty of space. Also called a funnel page, lead page or link-in-bio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Sentient";
+  src: url("fonts/Sentient-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Shore 1.1, private-office register: a full Trust ground, one glow, serif headings,
+   space instead of lines. One short rule is the only linework on the page.
+   Layout: a single centred column, phone first. */
+:root {
+  color-scheme: dark;
+  --trust: #00272C;
+  --action: #248083;
+  --brand-6: #43D7CF;
+  --energy: #9CFDF1;
+  --white: #FFFFFF;
+  --on-dark: #D1D1D1;
+  --display: "Sentient", Georgia, "Times New Roman", serif;
+  --body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: 28px;
+}
+
+* { box-sizing: border-box; }
+/* Touch: no grey flash on tap, no double-tap zoom delay on anything tappable */
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--trust);
+  color: var(--on-dark);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: center;
+  overflow-x: hidden;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.wrap {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The glow: one soft circle of brand-6, kept in the corner, clear of the text */
+.glow {
+  position: absolute;
+  top: -400px;
+  right: -400px;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(67, 215, 207, 0.6) 0%, rgba(67, 215, 207, 0.26) 22%, rgba(67, 215, 207, 0.08) 46%, rgba(67, 215, 207, 0) 70%);
+  pointer-events: none;
+}
+/* Engraved rosette, the fine linework of a share certificate, lit by the glow */
+.engrave {
+  position: absolute;
+  top: -290px;
+  right: -290px;
+  width: 580px;
+  height: 580px;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+}
+/* Paper grain over the whole page, so the ground is not a flat digital fill */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { position: relative; padding-top: env(safe-area-inset-top); }
+
+h1, h2, .name {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  margin: 0;
+}
+h1, h2 { text-wrap: balance; }
+p { margin: 0; }
+
+/* Shared backdrop behind both the landing view and the enquiry view */
+.backdrop { position: absolute; top: 0; left: 0; right: 0; height: 760px; overflow: hidden; pointer-events: none; z-index: 0; }
+#landing, #enquiry-view { position: relative; z-index: 1; }
+[hidden] { display: none !important; }
+
+/* Enquiry: one question to a screen */
+.enq { padding-top: 32px; padding-bottom: 64px; min-height: 100vh; min-height: calc(100svh - env(safe-area-inset-top)); }
+.count { margin-top: 56px; font-size: 13px; line-height: 1.4; }
+.enq h2 { margin-top: 16px; font-size: clamp(26px, 7.2vw, 40px); line-height: 1.2; max-width: 14em; outline: none; }
+.opts { width: 100%; max-width: 440px; margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.opt {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: rgba(0, 39, 44, 0.55);
+  color: var(--white);
+  border: 1px solid rgba(156, 253, 241, 0.38);
+  border-radius: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+/* The tick box: empty until tapped */
+.opt .box {
+  flex: none;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--energy);
+}
+.opt.on { background: var(--action); border-color: var(--action); }
+.opt.on .box { border-color: var(--white); }
+.opt.on .box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@media (hover: hover) { .opt:hover { border-color: var(--white); } }
+.opt:focus-visible, .link:focus-visible { outline: 2px solid var(--brand-6); outline-offset: 3px; }
+/* A typed answer: the same plate as a tick option */
+.field {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  background: rgba(0, 39, 44, 0.55);
+  color: var(--white);
+  border: 1px solid rgba(156, 253, 241, 0.38);
+  border-radius: 0;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+}
+textarea.field { display: block; min-height: 120px; resize: vertical; }
+.field::placeholder { color: var(--on-dark); opacity: 0.7; }
+.field:focus-visible { outline: 2px solid var(--brand-6); outline-offset: 3px; }
+.opts .btn { width: 100%; border: 0; cursor: pointer; }
+.enq-nav { margin-top: 32px; }
+.link {
+  background: none;
+  border: 0;
+  padding: 12px 16px;
+  color: var(--on-dark);
+  font-family: var(--body);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.enq .done { margin-top: 20px; max-width: 28em; }
+.enq .todo { margin-top: 24px; }
+.enq .video { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; margin-top: 28px; display: flex; align-items: center; justify-content: center; background: rgba(0, 39, 44, 0.55); border: 1px solid rgba(156, 253, 241, 0.38); font-size: 14px; font-style: italic; }
+.enq .err { margin-top: 16px; min-height: 1.4em; font-size: 14px; color: var(--white); }
+.enq .err:empty { display: none; }
+.ends { width: 100%; max-width: 440px; margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.ends .btn { width: 100%; }
+.btn.ghost { background: rgba(0, 39, 44, 0.55); border: 1px solid rgba(156, 253, 241, 0.38); }
+.btn.ghost:hover { background: rgba(0, 39, 44, 0.55); border-color: var(--white); }
+@media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+
+/* Hero */
+.hero { position: relative; }
+.hero .wrap { padding-top: 98px; padding-bottom: 64px; z-index: 1; }
+/* The photograph, split in two like the profile banner: London on the left (Pall Mall),
+   New York on the right (Brooklyn Bridge). Both toned into the Trust ground so type sits
+   on them; they show clearly between the name and the headline, then fade out. */
+/* The two photographs arch around the outside of the page: London up the left, New York
+   up the right, meeting over the top above the name. The content sits in the arched
+   opening between them. Toned with Shore brand-3, the darkest green short of the ground. */
+.hero-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 470px;
+  overflow: hidden;
+  z-index: 0;
+  isolation: isolate;
+  display: flex;
+}
+.hero-photo img { display: block; width: 50%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(1.25); }
+.hero-photo .uk { object-position: 40% 20%; }
+/* The bridge photograph is enlarged and raised so its tower sits in the top right corner */
+.hero-photo .us { object-position: 42% 50%; height: 160%; align-self: flex-start; margin-top: -230px; }
+.hero-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #176065; mix-blend-mode: multiply; }
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* The pictures themselves fade: clear in the top corners, dissolving into the ground
+     on the way down, and gone before the foot of the arch */
+  background: linear-gradient(180deg, rgba(0, 39, 44, 0) 0, rgba(0, 39, 44, 0.08) calc(var(--arch-h) * 0.3), rgba(0, 39, 44, 0.55) calc(var(--arch-h) * 0.65), rgba(0, 39, 44, 0.92) calc(var(--arch-h) * 0.88), #00272C var(--arch-h));
+}
+/* The opening is an arch the full width of the page, filled with the Trust ground. It
+   leaves each photograph as a triangle in its top corner, whose long edge rises from
+   the side of the page and curves round to meet the top edge at the centre.
+   A soft edge, no hard line. */
+/* The arch is now a fade, not a cut-out: the photographs are full strength in the top
+   corners and dissolve gradually into the ground along an arch-shaped gradient, so
+   there is no edge between picture and green. The old cut-out is switched off. */
+.hero-photo {
+  --arch-h: clamp(170px, 23vw, 340px);
+  -webkit-mask-image: radial-gradient(ellipse 47% 100% at 0 0, #000 0, rgba(0, 0, 0, 0.9) 22%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.2) 76%, transparent 100%), radial-gradient(ellipse 47% 100% at 100% 0, #000 0, rgba(0, 0, 0, 0.9) 22%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.2) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 47% 100% at 0 0, #000 0, rgba(0, 0, 0, 0.9) 22%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.2) 76%, transparent 100%), radial-gradient(ellipse 47% 100% at 100% 0, #000 0, rgba(0, 0, 0, 0.9) 22%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.2) 76%, transparent 100%);
+  -webkit-mask-size: 100% var(--arch-h);
+  mask-size: 100% var(--arch-h);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero-photo .opening { display: none !important; }
+.hero-photo .opening-unused {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 0 7px #00272C) drop-shadow(0 0 16px rgba(0, 39, 44, 0.75));
+}
+.hero-photo .opening svg { display: block; flex: none; width: 100%; height: clamp(200px, 30vw, 460px); fill: var(--trust); }
+.hero-photo .opening::after { content: ""; flex: 1; margin-top: -1px; background: var(--trust); }
+.name { font-size: 22px; line-height: 1.2; }
+/* Three lines: Initial consultation / with / Kieran Harrison */
+.name span, .name small { display: block; }
+.name small { margin: 5px 0 4px; font-family: var(--body); font-size: 13px; letter-spacing: 0; color: var(--on-dark); }
+.count { margin-top: 44px; }
+.hero h1 {
+  margin-top: 40px;
+  font-size: clamp(20px, 6.9vw, 58px);
+  line-height: 1.16;
+}
+/* The title is set as exactly two lines at every width; the standfirst wraps beneath it */
+.hero h1 span { display: block; white-space: nowrap; }
+.sub {
+  margin-top: 40px;
+  max-width: 21em;
+  font-size: clamp(15px, 4.1vw, 19px);
+  line-height: 1.6;
+  color: var(--on-dark);
+  text-wrap: balance;
+}
+
+/* The four things I do: a plain list, icon on the left edge, one line of text beside it */
+.marks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.marks li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--white);
+}
+.marks svg { width: 30px; height: 30px; color: var(--energy); }
+.marks .num { display: block; font-family: var(--display); font-size: 22px; line-height: 1; letter-spacing: 0.08em; color: var(--energy); text-align: center; }
+
+/* The four things I do sit side by side in one bar straight under the enquiry button.
+   On a phone the bar slides sideways under the thumb, with the next item peeking in
+   from the right; on a wide screen all four fit across. */
+section.strip { padding-top: 0; padding-bottom: 56px; }
+section.strip .wrap { display: block; max-width: none; padding-left: 0; padding-right: 0; }
+section.strip h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.strip .marks {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 26px 0;
+  border-top: 1px solid rgba(209, 209, 209, 0.16);
+  border-bottom: 1px solid rgba(209, 209, 209, 0.16);
+}
+.strip .marks::-webkit-scrollbar { display: none; }
+.strip .marks li {
+  flex: 0 0 min(64vw, 250px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 15px;
+  scroll-snap-align: center;
+}
+
+.hero .wrap { padding-bottom: 36px; }
+section.strip .wrap { padding-top: 0; padding-bottom: 0; }
+@media (min-width: 1000px) {
+  .hero .wrap { padding-bottom: 64px !important; }
+  .strip .marks { justify-content: center; overflow: visible; }
+  .strip .marks li { flex: 0 1 270px; font-size: 16px; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  min-width: 240px;
+  padding: 16px 40px;
+  background: var(--action);
+  color: var(--white);
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background-color 0.2s ease;
+}
+.btn:hover { background: #2A9093; }
+.btn:focus-visible { outline: 2px solid var(--energy); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* The enquiry button: a tall rounded pill with an arrow set in a dark disc */
+/* The enquiry button: a tall, plain pill. No glow, no shadow, a fine arrow. */
+.btn.pill {
+  margin-top: 48px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 0 clamp(30px, 9vw, 44px);
+  gap: 18px;
+  border-radius: 999px;
+  font-size: clamp(17px, 4.8vw, 19px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.btn.pill .arrow { flex: none; display: flex; align-items: center; }
+.btn.pill .arrow svg { width: 22px; height: 22px; color: var(--white); }
+.hero .note { margin-top: 22px; }
+.note { margin-top: 16px; font-size: 13px; line-height: 1.5; }
+
+/* Below the first screen the page reads as a document: everything left-aligned to one
+   edge, separated by space alone. On a laptop each section is a heading in a left rail
+   with its content beside it. */
+main, footer { text-align: left; }
+main .wrap, footer .wrap { max-width: 1040px; align-items: stretch; }
+section .wrap { padding-top: 40px; padding-bottom: 40px; gap: 24px; }
+section h2 { font-size: clamp(26px, 7vw, 34px); line-height: 1.18; text-wrap: balance; }
+
+/* The opening statement: who the work is for, set large in the serif */
+.lede p {
+  font-family: var(--display);
+  font-size: clamp(21px, 5.8vw, 30px);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  max-width: 24em;
+}
+
+/* What a plan brings together: a plain ruled list in the serif, then one closing line */
+.together { width: 100%; max-width: 34em; }
+.holdings { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(209, 209, 209, 0.16); }
+.holdings li { padding: 20px 0; border-bottom: 1px solid rgba(209, 209, 209, 0.16); }
+.holdings h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(19px, 5.2vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.holdings p { margin-top: 8px; }
+.holdings .model h3 { color: var(--energy); }
+/* How it begins: a paragraph, then the button on the same left edge */
+.begin { display: flex; flex-direction: column; align-items: flex-start; }
+.begin p { max-width: 34em; }
+.begin .btn.pill { margin-top: 32px; }
+
+/* Four examples: a serif term, one or two plain sentences, space between */
+.points { width: 100%; max-width: 34em; display: flex; flex-direction: column; gap: 28px; }
+.points h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.points p { margin-top: 8px; }
+
+.todo { font-size: 14px; font-style: italic; }
+
+/* Questions: serif question, tap to open; space separates, no lines */
+.faq { width: 100%; max-width: 34em; display: flex; flex-direction: column; gap: 6px; }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  text-wrap: balance;
+  /* A full-width row at least 48px tall, so a thumb cannot miss it */
+  min-height: 48px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 2px solid var(--brand-6); outline-offset: 4px; }
+.faq details p { margin: 4px 0 14px; }
+.faq details ul { margin: 0 0 14px; padding-left: 1.2em; }
+.faq details li { margin: 4px 0; }
+.faq details li::marker { color: var(--energy); }
+
+footer .wrap { padding-top: 40px; padding-bottom: max(48px, env(safe-area-inset-bottom)); gap: 12px; font-size: 12px; line-height: 1.6; }
+footer p { max-width: 44em; }
+
+@media (max-width: 359px) {
+  :root { --gutter: 18px; }
+}
+
+@media (min-width: 760px) {
+  :root { --gutter: 48px; }
+  body { font-size: 17px; }
+  .glow { width: 1500px; height: 1500px; top: -750px; right: -750px; }
+  .engrave { width: 1100px; height: 1100px; top: -550px; right: -550px; }
+  .hero .wrap { padding-top: 120px; padding-bottom: 120px; }
+  .hero h1 { margin-top: 68px; }
+  .hero-photo { height: 860px; }
+  .hero-photo .us { object-position: 32% 50%; margin-top: -320px; }
+  /* On a wide screen the photographs stay as a thin band up each side */
+  .hero-photo .opening { filter: drop-shadow(0 0 12px #00272C) drop-shadow(0 0 30px rgba(0, 39, 44, 0.75)); }
+  .sub { margin-top: 68px; max-width: 32em; }
+  .faq summary { font-size: 24px; }
+  .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .marks li { font-size: 17px; }
+  .hero .btn { margin-top: 64px; }
+  /* Heading in a left rail, content beside it */
+  section .wrap { padding-top: 64px; padding-bottom: 64px; display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  .lede .wrap { display: flex; }
+  .points { gap: 36px; }
+  .points h3 { font-size: 24px; }
+}
+/* First screen, rebuilt 30 December 2026 on the pattern the private banks use: a flat
+   ground and photographs left alone. Natural colour, straight edges, no tint, no fade,
+   no arch. On a phone the two photographs sit side by side in a band across the top
+   (London left, New York right) and all the type sits on solid green beneath. On a wide
+   screen the page splits down the middle: type on green, photographs stacked beside it. */
+.hero.split { display: flex; flex-direction: column; }
+.hero.split .hero-photo {
+  position: relative;
+  height: clamp(180px, 50vw, 300px);
+  gap: 3px;
+  background: var(--trust);
+  isolation: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero.split .hero-photo::before, .hero.split .hero-photo::after { content: none; }
+.hero.split .hero-photo img { flex: 1 1 0; min-width: 0; width: auto; height: 100%; margin: 0; align-self: stretch; filter: none; }
+.hero.split .hero-photo .uk { object-position: 30% 30%; }
+.hero.split .hero-photo .us { object-position: 46% 62%; }
+.hero.split .wrap { padding-top: 40px; }
+@media (min-width: 900px) {
+  .hero.split { flex-direction: row; min-height: min(100vh, 800px); }
+  .hero.split .wrap { flex: 1 1 50%; max-width: none; justify-content: center; padding-top: 72px; padding-bottom: 72px !important; }
+  .hero.split .hero-photo { flex: 0 0 50%; height: auto; flex-direction: column; }
+  .hero.split .hero-photo img { width: 100%; height: auto; min-height: 0; }
+  .hero.split h1 { margin-top: 56px; font-size: min(3.1vw, 46px); }
+  .hero.split .sub { margin-top: 56px; }
+}
+/* Running text is justified; the last line keeps the alignment of its setting. */
+p, .faq details li { text-align: justify; text-align-last: center; -webkit-hyphens: auto; hyphens: auto; }
+main p, footer p, .faq details li { text-align-last: left; }
+.enq p { text-align-last: center; }
+.marks p, .marks li, p.sub, .sub { text-align: center; }
+/* One ground for every screen: Trust, with the single glow in the corner. */
+.backdrop .engrave { display: none; }
+/* The enquiry, restyled: a quiet progress line, answers as ruled rows, named fields. */
+.enq .bar { width: 100%; max-width: 440px; height: 1px; margin-top: 44px; background: rgba(209, 209, 209, 0.22); }
+.enq .bar i { display: block; height: 1px; width: 0; background: var(--energy); transition: width 0.35s ease; }
+.enq .count { margin-top: 18px; font-size: 13px; color: var(--on-dark); }
+.enq h2 { margin-top: 22px; }
+.opts { gap: 0; margin-top: 40px; }
+.opt {
+  min-height: 62px; padding: 16px 4px; gap: 16px;
+  background: none; border: 0; border-bottom: 1px solid rgba(209, 209, 209, 0.2);
+  font-size: 17px; justify-content: space-between; flex-direction: row-reverse;
+}
+.opt:first-child { border-top: 1px solid rgba(209, 209, 209, 0.2); }
+.opt .box { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(209, 209, 209, 0.6); }
+.opt.on { background: none; border-color: rgba(209, 209, 209, 0.2); color: var(--energy); }
+.opt.on .box { border-color: var(--energy); }
+.opt.on .box::after { left: 4px; top: 4px; width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--energy); transform: none; }
+@media (hover: hover) { .opt:hover { border-color: rgba(209, 209, 209, 0.2); color: var(--energy); } .opt:hover .box { border-color: var(--energy); } }
+.fld { display: block; width: 100%; margin-top: 22px; text-align: left; }
+.fld:first-child, .pair .fld { margin-top: 0; }
+.fld span { display: block; font-size: 13px; line-height: 1.4; color: var(--on-dark); }
+.pair { display: flex; gap: 20px; width: 100%; }
+.pair .fld { flex: 1 1 0; min-width: 0; }
+.field { min-height: 46px; padding: 8px 0; background: none; border: 0; border-bottom: 1px solid rgba(209, 209, 209, 0.45); font-size: 17px; }
+.field:focus, .field:focus-visible { outline: none; border-bottom-color: var(--energy); }
+textarea.field { min-height: 96px; margin-top: 8px; padding: 10px 12px; border: 1px solid rgba(209, 209, 209, 0.45); }
+textarea.field:focus { border-color: var(--energy); }
+.field:-webkit-autofill { -webkit-text-fill-color: #FFFFFF; -webkit-box-shadow: 0 0 0 100px #00272C inset; caret-color: #FFFFFF; }
+.opts .btn, .ends .btn { width: auto; min-width: 240px; align-self: center; margin-top: 36px; min-height: 58px; border-radius: 999px; font-weight: 400; font-size: 17px; letter-spacing: 0.01em; }
+.ends .btn { margin-top: 0; }
+.ends { align-items: center; }
+.btn.ghost { background: none; border: 1px solid rgba(209, 209, 209, 0.5); }
+.btn.ghost:hover { background: none; border-color: var(--white); }
+.enq .video { border-color: rgba(209, 209, 209, 0.3); background: rgba(0, 0, 0, 0.18); }
+@media (prefers-reduced-motion: reduce) { .enq .bar i { transition: none; } }
+.enq .video video { display: block; width: 100%; height: 100%; background: #00272C; }
+.enq .privacy { margin-top: 24px; font-size: 13px; color: #D1D1D1; }
+.enq .privacy a { color: #9CFDF1; text-decoration: underline; text-underline-offset: 3px; }
+/* The progress line under the header is switched off; the question count stays. */
+.enq .bar { background: none; }
+.enq .bar i { display: none; }
+/* Thumb-sized tap areas on a phone. */
+.enq button { min-height: 44px; }
+.enq .privacy a { display: inline-block; padding: 13px 0; margin: -13px 0; }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="glow"></div>
+  <canvas class="engrave" id="engrave"></canvas>
+</div>
+
+<div id="landing">
+<header class="hero">
+
+  <div class="wrap">
+    <p class="name"><span>Initial consultation</span> <small>with</small> <span>Kieran Harrison</span></p>
+
+    <h1><span>Partnering with successful</span> <span>Americans living in the UK.</span></h1>
+    <p class="sub">Bringing your US &amp; UK assets into one coherent plan, built around achieving your goals and plans for the future.</p>
+
+    <a class="btn pill" href="#enquiry"><span>Begin your enquiry</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></span></a>
+    <p class="note">A few short questions<br>60 seconds</p>
+  </div>
+</header>
+
+<main>
+<section class="strip">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <ul class="marks">
+      <li>
+        <span class="num" aria-hidden="true">I</span>
+        <span>Investing that satisfies both the IRS and HMRC</span>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">II</span>
+        <span>Tax-efficient structuring of your investments</span>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">III</span>
+        <span>A financial plan aligned to your goals for the future</span>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">IV</span>
+        <span>Bringing a network of US/UK professionals to you</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Providing financial plans that bring together</h2>
+    <div class="together">
+      <ul class="holdings">
+        <li>
+          <h3>General investment and brokerage accounts</h3>
+          <p>Most UK funds are treated by the IRS as PFICs, and most US funds do not hold HMRC reporting fund status. What you hold, and where you hold it, matters on both sides.</p>
+        </li>
+        <li>
+          <h3>ISAs</h3>
+          <p>Tax-free in the UK. The IRS does not recognise the wrapper, so income and gains within it can remain taxable in the US.</p>
+        </li>
+        <li>
+          <h3>Junior ISAs and children&rsquo;s US plans</h3>
+          <p>Saving for children works differently in each country. A wrapper that is favoured in one may not be recognised by the other.</p>
+        </li>
+        <li>
+          <h3>IRAs and Roth IRAs</h3>
+          <p>The US/UK tax treaty can provide relief for US retirement accounts held by UK residents. The outcome depends on how and where benefits are drawn.</p>
+        </li>
+        <li>
+          <h3>UK pensions</h3>
+          <p>The treaty can also provide relief for UK pensions. How contributions are made, and how benefits are taken, shapes the result in both countries.</p>
+        </li>
+        <li class="model">
+          <h3>Cashflow modelling</h3>
+          <p>A year-by-year projection of your income, spending, and assets in one place, so that each decision is tested against the future you want.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <h2>Commonly asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Can you advise on US and UK investments?</summary>
+        <p>Yes. Hoxton Wealth is regulated by the Financial Conduct Authority in the UK and registered with the Securities and Exchange Commission in the US.</p>
+        <p>I am qualified and registered to give financial planning advice in both countries, and I advise on and manage investments held in each.</p>
+      </details>
+      <details>
+        <summary>Can you provide tax advice or filings?</summary>
+        <p>No. I do not give tax advice beyond what forms part of investment planning, and I am not qualified to file returns.</p>
+        <p>As an American in the UK, I would strongly suggest working with one tax adviser who is qualified in both the US and the UK, rather than one in each country. With two separate advisers, important parts of the planning are often missed.</p>
+        <p>I work alongside dual-qualified tax advisers. If you would like an introduction, please get in touch with an outline of your situation, and I will refer you to someone I believe is well suited to help.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>There is typically an initial planning charge, which varies with the work involved.</p>
+        <p>The ongoing charge, for managing your investments and keeping your plan on track, is typically 0.75% a year. Charges are often taken from the funds we manage on your behalf.</p>
+        <p>Nothing is payable unless you decide to proceed at the end of the planning process.</p>
+      </details>
+      <details>
+        <summary>How long does the process take?</summary>
+        <p>The process asks for around two and a half hours of your time in total:</p>
+        <ul>
+          <li>An initial call of 30 minutes</li>
+          <li>A planning meeting of one hour</li>
+          <li>Around 15 minutes to send us your information</li>
+          <li>A 45-minute presentation of your financial plan</li>
+        </ul>
+        <p>I then ask you to take the plan away and think on it for a couple of days before deciding whether to proceed.</p>
+        <p>From start to finish, the timing depends largely on what you already hold. A cash investment of £500,000 could take as little as three weeks. Where you hold existing UK and US plans, we need information from your providers to review them, and how quickly they respond is outside our control.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>For informational and guidance purposes only. Nothing on this page is financial, investment, or tax advice, or a recommendation to take any course of action.</p>
+  </div>
+</footer>
+</div>
+
+<div id="enquiry-view" hidden>
+  <div class="wrap enq">
+    <p class="name"><span>Initial consultation</span> <small>with</small> <span>Kieran Harrison</span></p>
+    <div class="bar" aria-hidden="true"><i id="enq-bar"></i></div>
+    <p class="count" id="enq-count"></p>
+    <h2 id="enq-q" tabindex="-1"></h2>
+    <div class="opts" id="enq-opts"></div>
+    <div class="enq-nav">
+      <button type="button" class="link" id="enq-back">Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Draws the engraved rosette: three woven bands of fine lines, brighter towards the corner.
+(function () {
+  var c = document.getElementById('engrave');
+  if (!c || !c.getContext) return;
+  function draw() {
+    var size = c.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 3);
+    c.width = c.height = Math.round(size * dpr);
+    var ctx = c.getContext('2d'), half = size / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(half, half);
+    ctx.lineWidth = 0.6;
+    var bands = [
+      { R: 0.78, A: 0.15, n: 18, M: 30, a: 0.20 },
+      { R: 0.50, A: 0.11, n: 12, M: 24, a: 0.28 },
+      { R: 0.27, A: 0.08, n: 8,  M: 18, a: 0.36 }
+    ];
+    bands.forEach(function (b) {
+      ctx.strokeStyle = 'rgba(67, 215, 207, ' + b.a + ')';
+      for (var j = 0; j < b.M; j++) {
+        ctx.beginPath();
+        for (var t = 0; t <= 900; t++) {
+          var th = t / 900 * Math.PI * 2;
+          var r = half * (b.R + b.A * Math.sin(b.n * th + j / b.M * Math.PI * 2));
+          var x = r * Math.cos(th), y = r * Math.sin(th);
+          if (t) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+    });
+  }
+  draw();
+  var w = c.clientWidth;
+  window.addEventListener('resize', function () { if (c.clientWidth !== w) { w = c.clientWidth; draw(); } });
+})();
+</script>
+
+<script>
+// The enquiry: tick-to-answer questions, one to a screen, with one branch.
+// Someone moving to the UK is asked when; six months or more away leads to the guide screen.
+// Answers stay in this browser; nothing is sent anywhere until a final step is added.
+(function () {
+  var MOVING = 'I am moving to the UK soon';
+  var LATER = ['6 to 12 months', '12 months or more'];
+  var Q = {
+    // Asked first, of everyone, and kept with their details. It does not change the route.
+    advice: { q: 'What are you looking for?',
+      a: ['Investment and financial advice', 'Tax advice or filings', 'Visa or legal advice'],
+      next: function () { return 'american'; } },
+    american: { q: 'Are you an American?',
+      a: ['Yes, a US citizen', 'Yes, a green card holder', 'My spouse or partner is', 'No'],
+      next: function (ans) { return ans === 'No' ? 'focus' : 'uk'; } },
+    // Not counted as a question: a note for people who are not American, then a choice.
+    focus: { aside: 'Before we continue', q: 'My focus is on Americans living in the UK.',
+      note: ['I do work with many British clients, often those whose partner or family are American, but it is not my core business. I am more than happy to have a conversation and see whether I would be a good fit for you. If I am not, I will do my best to point you towards someone who is.',
+        'Would you like to continue?'],
+      a: ['Yes, I would like to continue', 'No, thank you'],
+      next: function (ans) { return ans === 'No, thank you' ? 'bye' : 'uk'; } },
+    uk: { q: 'Do you live in the UK?',
+      a: ['Yes', MOVING, 'No'],
+      next: function (ans) { return ans === MOVING ? 'when' : ans === 'No' ? 'country' : 'assets'; } },
+    // Living outside the UK: two more questions, then an introduction to someone else.
+    country: { q: 'Which country do you live in?',
+      input: { hint: 'Country', auto: 'country-name' },
+      next: function () { return 'worth'; } },
+    worth: { q: 'What are your, or your family\u2019s, assets outside of property?',
+      input: { hint: 'Approximate amount and currency' },
+      next: function () { return 'refer'; } },
+    when: { q: 'When are you moving to the UK?',
+      a: ['In the next 3 months', '3 to 6 months', LATER[0], LATER[1]],
+      next: function (ans) { return LATER.indexOf(ans) > -1 ? 'guide' : 'assets'; } },
+    assets: { q: 'What are your, or your family\u2019s, assets outside of property?',
+      a: ['Under \u00a3250,000', '\u00a3250,000 to \u00a3500,000', '\u00a3500,000 to \u00a31 million', '\u00a31 million to \u00a32 million', '\u00a32 million or more', 'Prefer not to say'],
+      // Anything under 500,000 goes to the "unable to help personally" screen.
+      next: function (ans) { return ans === 'Prefer not to say' ? 'minimum' : Q.assets.a.indexOf(ans) < 2 ? 'below' : 'timing'; } },
+    // Not counted as a question: states the minimum to anyone who prefers not to give a figure.
+    minimum: { aside: 'Before we continue', q: 'I work personally with clients who have \u00a3500,000 or more.',
+      note: ['I mention this now so that there are no surprises later. It is measured on assets outside of property.',
+        'Are you comfortable proceeding on that basis?'],
+      a: ['Yes, I am comfortable proceeding', 'No'],
+      next: function (ans) { return ans === 'No' ? 'below' : 'timing'; } },
+    timing: { q: 'When would you like to begin your financial planning?',
+      a: ['Straight away', 'In the next 3 months', '3 to 6 months', '6 to 12 months', 'I am just exploring for now'],
+      // Only "Straight away" and "In the next 3 months" go on to the booking step; every
+      // later answer leads to the portal screen, whatever the level of assets.
+      next: function (ans) {
+        return Q.timing.a.indexOf(ans) < 2 ? 'done' : 'learn';
+      } }
+  };
+  // Where the details are sent. Empty until the firm's receiving address is agreed; while it
+  // is empty nothing typed into the last step leaves this browser.
+  var ENDPOINT = '';
+  // The endings. Each one that offers something asks for first name, last name, email, and
+  // mobile first; "sheet" is the worksheet of the enquiries workbook that route is filed on.
+  var SITE = 'https://hoxtonwealth.com/uk';
+  var END = {
+    done: { sheet: 'Booking', h: 'That is everything I need to begin.',
+      p: function () { return ['The next step is a short conversation about your answers.']; },
+      ask: 'Please leave your details to continue.',
+      h2: 'Before we speak.', after: function () { return []; }, video: true,
+      thanks: 'Please watch the short video below, then click the button to schedule your initial consultation.',
+      // hrefs: the Calendly address goes here, in the same order as links.
+      links: ['Book a call here'], hrefs: ['https://calendly.com/kieran-harrison-hoxtonwealth/initial-consultation'] },
+    learn: { sheet: 'Portal', h: 'Thank you for your enquiry.',
+      p: function () { return ['As you are still some way from beginning your planning, I am not able to help you just yet.', 'When you are ready to begin, I would be glad to hear from you.']; },
+      ask: 'If you would like me to stay in touch, please leave your details below.',
+      thanks: 'Your details have been received. In the meantime, you can read more about how we help on our website.',
+      links: ['Visit our website'], hrefs: [SITE] },
+    guide: { sheet: 'Moving to the UK', h: 'Thank you for your enquiry.',
+      p: function () { return ['With six months or more before you arrive in the UK, I am not able to help you just yet.', 'I would be glad to hear from you closer to your move.']; },
+      ask: 'If you would like me to stay in touch, please leave your details below.',
+      thanks: 'Your details have been received. In the meantime, you can read more about how we help on our website.',
+      links: ['Visit our website'], hrefs: [SITE] },
+    below: { sheet: 'Below minimum', h: 'My apologies, I am unable to help you personally.',
+      p: function () { return []; },
+      ask: 'Please feel free to leave your details here, and I will put you in touch with someone at Hoxton who will be able to help.',
+      thanks: 'Your details have been received, and I will put you in touch with someone at Hoxton who will be able to help. In the meantime, you may find our short video on investing across the US and the UK, and our website, helpful.',
+      links: ['Watch the video', 'Visit our website'],
+      hrefs: ['https://hoxtonwealth.com/video/faqs-about-investing-across-us-and-uk-or-hoxton-wealth-and-canacord', SITE] },
+    refer: { sheet: 'Outside the UK', h: 'Thank you for your enquiry.', notes: true,
+      p: function () { return ['Unfortunately, I do not have the expertise to advise individuals living outside the UK.', 'I do, however, work with a wide range of financial planners who specialise in cross-border planning.']; },
+      ask: 'If you would like to leave your details below, with a short note about your query, I will come back to you as soon as possible with someone I believe will be able to help.',
+      thanks: 'Your details have been received. I will be in touch within two to three days to make an introduction.',
+      links: [] },
+    bye: { h: 'Thank you for your time.',
+      p: function () { return []; },
+      thanks: 'If you would like to consider working with a professional whose focus is on helping people in your position, please visit our website.',
+      links: ['Visit our website'], hrefs: [SITE] }
+  };
+  // Kept in memory only, never saved with the page: what has been typed into the last step,
+  // and which endings have had their details sent.
+  var contact = {};
+  var sent = {};
+  var landing = document.getElementById('landing');
+  var view = document.getElementById('enquiry-view');
+  var count = document.getElementById('enq-count');
+  var head = document.getElementById('enq-q');
+  var opts = document.getElementById('enq-opts');
+  var back = document.getElementById('enq-back');
+  var bar = document.getElementById('enq-bar');
+  // A typed field with its name set above it.
+  function labelled(f, text) { var l = el('label', 'fld'); l.append(el('span', '', text), f); return l; }
+  // stack: the screens visited, in order; the last one is showing.
+  var state = { stack: ['advice'], answers: {} };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function go(id) {
+    state.stack.push(id);
+    render();
+    window.scrollTo(0, 0);
+    head.focus({ preventScroll: true });
+  }
+
+  function render() {
+    var id = state.stack[state.stack.length - 1];
+    opts.textContent = '';
+    view.querySelectorAll('.extra').forEach(function (n) { n.remove(); });
+
+    if (END[id]) {
+      var e = END[id];
+      var given = !e.sheet || sent[id];
+      count.textContent = given ? 'Thank you' : 'Your details';
+      bar.style.width = '100%';
+      head.textContent = given && e.h2 ? e.h2 : e.h;
+      (given && e.after ? e.after() : e.p(state.answers)).forEach(function (t) { opts.before(el('p', 'done extra', t)); });
+      if (!e.sheet && !e.links) {
+        // Nothing is offered on this screen, so nothing is asked for.
+      } else if (given) {
+        var tail = [el('p', 'done extra', e.thanks)];
+        // The recorded video. It plays only when pressed, and stays inside the page on a phone.
+        if (e.video) {
+          var box = el('div', 'video extra'), vid = el('video');
+          vid.controls = true; vid.preload = 'metadata'; vid.playsInline = true;
+          vid.setAttribute('playsinline', ''); vid.poster = 'video/booking-poster.png';
+          vid.src = 'video/booking-video.mp4';
+          vid.setAttribute('aria-label', 'A short video from Kieran Harrison about the initial consultation');
+          box.appendChild(vid); tail.push(box);
+        }
+        if (e.links.length) {
+          var row = el('div', 'ends extra');
+          e.links.forEach(function (label, i) {
+            var a = el('a', i ? 'btn ghost' : 'btn', label);
+            if (e.hrefs && e.hrefs[i]) { a.href = e.hrefs[i]; a.target = '_blank'; a.rel = 'noopener'; }
+            row.append(a);
+          });
+          tail.push(row);
+        }
+        if (e.todo) tail.push(el('p', 'todo extra', e.todo));
+        opts.after.apply(opts, tail);
+      } else {
+        // The details asked for before anything is given: first name, last name, email, mobile.
+        opts.before(el('p', 'done extra', e.ask));
+        var fields = [
+          ['firstName', 'First name', 'text', 'given-name'],
+          ['lastName', 'Last name', 'text', 'family-name'],
+          ['email', 'Email', 'email', 'email'],
+          ['mobile', 'Mobile number', 'tel', 'tel']
+        ].map(function (d) {
+          var f = el('input', 'field');
+          f.type = d[2];
+          f.name = d[0];
+          f.setAttribute('aria-label', d[1]);
+          f.autocomplete = d[3];
+          f.value = contact[d[0]] || '';
+          f.addEventListener('input', function () { contact[d[0]] = f.value; });
+          return f;
+        });
+        var err = el('p', 'err extra');
+        err.setAttribute('role', 'alert');
+        var send = el('button', 'btn', 'Send my details');
+        send.type = 'button';
+        var submit = function () {
+          var v = {};
+          fields.forEach(function (f) { v[f.name] = f.value.trim(); });
+          var miss = fields.filter(function (f) { return !v[f.name]; })[0];
+          if (miss) { err.textContent = 'Please fill in all four details.'; miss.focus(); return; }
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) { err.textContent = 'Please check your email address.'; fields[2].focus(); return; }
+          if (v.mobile.replace(/\D/g, '').length < 7) { err.textContent = 'Please check your mobile number.'; fields[3].focus(); return; }
+          err.textContent = '';
+          var finish = function () { sent[id] = true; render(); head.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+          if (!ENDPOINT) { finish(); return; }
+          send.disabled = true;
+          send.textContent = 'Sending';
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sheet: e.sheet, route: id, submitted: new Date().toISOString(),
+              firstName: v.firstName, lastName: v.lastName, email: v.email, mobile: v.mobile,
+              notes: e.notes ? (contact.notes || '').trim() : '',
+              answers: state.answers
+            })
+          }).then(function (r) { if (!r.ok) throw new Error(r.status); finish(); })
+            .catch(function () {
+              send.disabled = false;
+              send.textContent = 'Send my details';
+              err.textContent = 'Sorry, that did not go through. Please try again.';
+            });
+        };
+        send.addEventListener('click', submit);
+        fields.forEach(function (f) { f.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submit(); }); });
+        var names = el('div', 'pair'); names.append(labelled(fields[0], 'First name'), labelled(fields[1], 'Last name'));
+        opts.append(names, labelled(fields[2], 'Email'), labelled(fields[3], 'Mobile number'));
+        if (e.notes) {
+          var note = el('textarea', 'field');
+          note.rows = 4;
+          note.setAttribute('aria-label', 'A short note about your query');
+          note.value = contact.notes || '';
+          note.addEventListener('input', function () { contact.notes = note.value; });
+          opts.append(labelled(note, 'A short note about your query'));
+        }
+        opts.append(send);
+        var priv = el('p', 'privacy extra'), pl = el('a', '', 'privacy notice');
+        pl.href = 'https://hoxtonwealth.com/uk/privacy-policy'; pl.target = '_blank'; pl.rel = 'noopener';
+        priv.append('Please view our ', pl, ', which details how we store, manage, and protect your data.');
+        var notes = [err, priv];
+        opts.after.apply(opts, notes);
+      }
+    } else {
+      var item = Q[id];
+      var total = 5 + (state.answers.uk === MOVING ? 1 : 0);
+      var n = state.stack.filter(function (s) { return Q[s] && !Q[s].aside; }).length;
+      count.textContent = item.aside || ('Question ' + n + ' of ' + total);
+      bar.style.width = Math.round(100 * (n - (item.aside ? 0 : 1)) / total) + '%';
+      head.textContent = item.q;
+      (item.note || []).forEach(function (t) { opts.before(el('p', 'done extra', t)); });
+      if (item.input) {
+        // A typed answer: kept in state as it is typed, Continue or Enter moves on.
+        var f = el('input', 'field');
+        f.type = 'text';
+        f.id = 'enq-' + id;
+        f.setAttribute('aria-label', item.q);
+        f.autocomplete = item.input.auto || 'off';
+        f.value = state.answers[id] || '';
+        f.addEventListener('input', function () { state.answers[id] = f.value; });
+        var fwd = function () { if (f.value.trim()) go(item.next(f.value)); else f.focus(); };
+        f.addEventListener('keydown', function (e) { if (e.key === 'Enter') fwd(); });
+        var cont = el('button', 'btn', 'Continue');
+        cont.type = 'button';
+        cont.addEventListener('click', fwd);
+        opts.append(labelled(f, item.input.hint), cont);
+      }
+      var busy = false;
+      (item.a || []).forEach(function (label) {
+        var b = el('button', 'opt' + (state.answers[id] === label ? ' on' : ''));
+        b.type = 'button';
+        var box = el('span', 'box');
+        box.setAttribute('aria-hidden', 'true');
+        b.append(box, el('span', '', label));
+        b.addEventListener('click', function () {
+          if (busy) return;
+          busy = true;
+          opts.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('on'); });
+          b.classList.add('on');
+          state.answers[id] = label;
+          // Let the tick show for a moment, then move on.
+          setTimeout(function () { go(item.next(label)); }, 320);
+        });
+        opts.appendChild(b);
+      });
+    }
+    back.textContent = state.stack.length === 1 ? 'Back to the page' : 'Back';
+  }
+
+  back.addEventListener('click', function () {
+    if (state.stack.length === 1) { location.hash = ''; show(); return; }
+    state.stack.pop();
+    render();
+  });
+
+  function show() {
+    var on = location.hash === '#enquiry';
+    landing.hidden = on;
+    view.hidden = !on;
+    // The glow and rosette belong to the enquiry screens; the home page has the photograph.
+    // One ground for every screen: the Trust green with the single glow.
+    if (on) { render(); window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', show);
+
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () { return state; });
+  function start(d) {
+    var ok = d && Array.isArray(d.stack) && d.stack.length && d.answers && typeof d.answers === 'object' &&
+      d.stack.every(function (s) { return Q[s] || s === 'guide' || s === 'done' || s === 'bye' || s === 'refer' || s === 'below' || s === 'learn'; });
+    if (ok) state = { stack: d.stack, answers: d.answers };
+    show();
+  }
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+})();
+</script>
+
+</body>
+</html>
