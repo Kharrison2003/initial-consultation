@@ -779,10 +779,10 @@ textarea.field:focus { border-color: var(--energy); }
       next: function (ans) { return LATER.indexOf(ans) > -1 ? 'guide' : 'assets'; } },
     assets: { q: 'What are your, or your family\u2019s, assets outside of property?',
       a: ['Under \u00a3250,000', '\u00a3250,000 to \u00a3500,000', '\u00a3500,000 to \u00a31 million', '\u00a31 million to \u00a32 million', '\u00a32 million or more', 'Prefer not to say'],
-      // Anything under 500,000 goes to the "unable to help personally" screen.
-      next: function (ans) { return ans === 'Prefer not to say' ? 'minimum' : Q.assets.a.indexOf(ans) < 2 ? 'below' : 'timing'; } },
+      // Anything under 250,000 goes to the "unable to help personally" screen.
+      next: function (ans) { return ans === 'Prefer not to say' ? 'minimum' : Q.assets.a.indexOf(ans) < 1 ? 'below' : 'timing'; } },
     // Not counted as a question: states the minimum to anyone who prefers not to give a figure.
-    minimum: { aside: 'Before we continue', q: 'I work personally with clients who have \u00a3500,000 or more.',
+    minimum: { aside: 'Before we continue', q: 'I work personally with clients who have \u00a3250,000 or more.',
       note: ['I mention this now so that there are no surprises later. It is measured on assets outside of property.',
         'Are you comfortable proceeding on that basis?'],
       a: ['Yes, I am comfortable proceeding', 'No'],
